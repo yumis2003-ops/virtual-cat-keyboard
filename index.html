@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仮想「猫」キーボード - 和風猫カフェ「にゃんこ庵」</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Zen+Maru+Gothic:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="cafe-container">
+    <!-- ヘッダー看板 -->
+    <header class="cafe-header">
+      <div class="signboard">
+        <span class="signboard-sub">和風猫カフェ</span>
+        <h1>にゃんこ庵 キーボード</h1>
+        <span class="footprints">🐾 🐾 🐾</span>
+      </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="cafe-main">
+      <!-- 上部：猫部屋（アニメーションエリア） -->
+      <section class="cat-room-section">
+        <div class="cat-room" id="catRoom">
+          <!-- 障子の背景や畳はCSSで表現 -->
+          <div class="shoji-backdrop"></div>
+          <div class="tatami-floor"></div>
+
+          <!-- キャットタワー -->
+          <div class="cat-tower">
+            <div class="tower-step step-1"></div>
+            <div class="tower-step step-2"></div>
+            <div class="tower-pillar"></div>
+          </div>
+
+          <!-- 猫たち (SVGによる描画) -->
+          <div class="cat-container" id="cat-mike" data-breed="mike" style="left: 20%; bottom: 45px;">
+            <div class="cat-speech-bubble" id="bubble-mike">にゃ〜</div>
+            <svg class="cat-svg" viewBox="0 0 100 100">
+              <!-- 三毛猫のボディ -->
+              <ellipse cx="50" cy="65" rx="20" ry="25" class="cat-body mike-body" />
+              <!-- 三毛猫の模様 -->
+              <path d="M 40 45 Q 43 55 35 60 Q 38 75 42 75 Z" fill="#D84315" />
+              <path d="M 55 50 Q 65 55 60 70 Q 52 80 50 70 Z" fill="#37474F" />
+              <!-- 頭 -->
+              <circle cx="50" cy="35" r="18" class="cat-head mike-head" />
+              <path d="M 40 25 Q 45 35 38 38 Z" fill="#D84315" />
+              <!-- 耳 -->
+              <polygon points="35,25 32,10 47,20" class="cat-ear mike-ear" />
+              <polygon points="65,25 68,10 53,20" class="cat-ear mike-ear" />
+              <!-- 顔パーツ -->
+              <circle cx="44" cy="32" r="2" fill="#37474F" />
+              <circle cx="56" cy="32" r="2" fill="#37474F" />
+              <path d="M 48 37 Q 50 39 52 37" fill="none" stroke="#37474F" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M 50 37 L 50 39 Q 50 41 48 42 M 50 39 Q 50 41 52 42" fill="none" stroke="#37474F"
+                stroke-width="1.5" stroke-linecap="round" />
+              <!-- ひげ -->
+              <line x1="32" y1="36" x2="22" y2="35" stroke="#37474F" stroke-width="1" />
+              <line x1="32" y1="39" x2="20" y2="40" stroke="#37474F" stroke-width="1" />
+              <line x1="68" y1="36" x2="78" y2="35" stroke="#37474F" stroke-width="1" />
+              <line x1="68" y1="39" x2="80" y2="40" stroke="#37474F" stroke-width="1" />
+              <!-- しっぽ -->
+              <path d="M 68 75 Q 85 70 80 50" fill="none" stroke="#D84315" stroke-width="6" stroke-linecap="round"
+                class="cat-tail" />
+            </svg>
+            <span class="cat-name">みけ</span>
+          </div>
+
+          <div class="cat-container" id="cat-siam" data-breed="siam" style="left: 45%; bottom: 45px;">
+            <div class="cat-speech-bubble" id="bubble-siam">ミャオ</div>
+            <svg class="cat-svg" viewBox="0 0 100 100">
+              <!-- シャム猫のボディ -->
+              <ellipse cx="50" cy="65" rx="18" ry="26" class="cat-body siam-body" />
+              <!-- ポイントカラー（足先や胸元など） -->
+              <ellipse cx="50" cy="85" rx="12" ry="6" fill="#4E342E" />
+              <!-- 頭 -->
+              <circle cx="50" cy="35" r="18" class="cat-head siam-head" />
+              <!-- 顔の黒いマスク -->
+              <ellipse cx="50" cy="36" rx="11" ry="9" fill="#4E342E" />
+              <!-- 耳 -->
+              <polygon points="35,25 30,8 46,18" class="cat-ear siam-ear" />
+              <polygon points="65,25 70,8 54,18" class="cat-ear siam-ear" />
+              <!-- 顔パーツ（青い目） -->
+              <ellipse cx="44" cy="34" rx="2.5" ry="1.5" fill="#00E5FF" />
+              <ellipse cx="56" cy="34" rx="2.5" ry="1.5" fill="#00E5FF" />
+              <path d="M 50 38 L 50 40 Q 50 42 48 43 M 50 40 Q 50 42 52 43" fill="none" stroke="#FAF6F0"
+                stroke-width="1.5" stroke-linecap="round" />
+              <!-- ひげ -->
+              <line x1="32" y1="36" x2="22" y2="35" stroke="#4E342E" stroke-width="1" />
+              <line x1="32" y1="39" x2="20" y2="40" stroke="#4E342E" stroke-width="1" />
+              <line x1="68" y1="36" x2="78" y2="35" stroke="#4E342E" stroke-width="1" />
+              <line x1="68" y1="39" x2="80" y2="40" stroke="#4E342E" stroke-width="1" />
+              <!-- しっぽ -->
+              <path d="M 66 78 Q 78 85 85 70" fill="none" stroke="#4E342E" stroke-width="5" stroke-linecap="round"
+                class="cat-tail" />
+            </svg>
+            <span class="cat-name">しゃむ</span>
+          </div>
+
+          <div class="cat-container" id="cat-scottish" data-breed="scottish" style="left: 70%; bottom: 45px;">
+            <div class="cat-speech-bubble" id="bubble-scottish">にゃ〜ん</div>
+            <svg class="cat-svg" viewBox="0 0 100 100">
+              <!-- スコティッシュフォールドのボディ -->
+              <ellipse cx="50" cy="65" rx="22" ry="24" class="cat-body scot-body" />
+              <!-- トラ模様 -->
+              <path d="M 32 60 L 40 62 M 30 68 L 38 69 M 68 60 L 60 62 M 70 68 L 62 69" stroke="#E65100"
+                stroke-width="2.5" stroke-linecap="round" />
+              <!-- 頭 -->
+              <circle cx="50" cy="35" r="19" class="cat-head scot-head" />
+              <!-- 折れ耳（下向きに折れている） -->
+              <polygon points="34,23 38,17 46,22" class="cat-ear-fold scot-ear" />
+              <polygon points="66,23 62,17 54,22" class="cat-ear-fold scot-ear" />
+              <!-- 顔パーツ -->
+              <circle cx="43" cy="34" r="3" fill="#3E2723" />
+              <circle cx="57" cy="34" r="3" fill="#3E2723" />
+              <path d="M 48 40 Q 50 42 52 40" fill="none" stroke="#3E2723" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M 50 40 L 50 42 Q 50 44 48 45 M 50 42 Q 50 44 52 45" fill="none" stroke="#3E2723"
+                stroke-width="1.5" stroke-linecap="round" />
+              <!-- ひげ -->
+              <line x1="32" y1="39" x2="22" y2="39" stroke="#3E2723" stroke-width="1" />
+              <line x1="68" y1="39" x2="78" y2="39" stroke="#3E2723" stroke-width="1" />
+              <!-- しっぽ -->
+              <path d="M 68 76 Q 80 82 88 80" fill="none" stroke="#FFB74D" stroke-width="7" stroke-linecap="round"
+                class="cat-tail" />
+            </svg>
+            <span class="cat-name">すこ</span>
+          </div>
+
+          <div class="cat-container" id="cat-persia" data-breed="persia" style="left: 32%; bottom: 125px;">
+            <div class="cat-speech-bubble" id="bubble-persia">ぬぁ〜</div>
+            <svg class="cat-svg" viewBox="0 0 100 100">
+              <!-- ペルシャ猫（モフモフボディ） -->
+              <ellipse cx="50" cy="65" rx="25" ry="24" class="cat-body persia-body" />
+              <!-- フサフサの胸毛表現 -->
+              <path d="M 35 55 Q 50 65 65 55 Q 50 85 35 55 Z" fill="#E0E0E0" />
+              <!-- 頭 -->
+              <circle cx="50" cy="36" r="19" class="cat-head persia-head" />
+              <!-- 耳 -->
+              <polygon points="35,24 30,12 44,21" class="cat-ear persia-ear" />
+              <polygon points="65,24 70,12 56,21" class="cat-ear persia-ear" />
+              <!-- 顔パーツ（少し潰れた顔） -->
+              <ellipse cx="44" cy="35" rx="2.5" ry="2" fill="#FFA726" />
+              <ellipse cx="56" cy="35" rx="2.5" ry="2" fill="#FFA726" />
+              <!-- 鼻 -->
+              <polygon points="49,38 51,38 50,40" fill="#FF8A80" />
+              <path d="M 48 42 Q 50 43 52 42" fill="none" stroke="#757575" stroke-width="1.5" />
+              <!-- しっぽ（太くてモフモフ） -->
+              <path d="M 70 70 Q 85 65 82 45" fill="none" stroke="#ECEFF1" stroke-width="10" stroke-linecap="round"
+                class="cat-tail" />
+            </svg>
+            <span class="cat-name">ぺるしゃ</span>
+          </div>
+
+          <div class="cat-container" id="cat-kuro" data-breed="kuro" style="left: 78%; bottom: 125px;">
+            <div class="cat-speech-bubble" id="bubble-kuro">ニャッ！</div>
+            <svg class="cat-svg" viewBox="0 0 100 100">
+              <!-- 黒猫のボディ -->
+              <ellipse cx="50" cy="65" rx="18" ry="25" class="cat-body kuro-body" />
+              <!-- 頭 -->
+              <circle cx="50" cy="35" r="17" class="cat-head kuro-head" />
+              <!-- 耳 -->
+              <polygon points="34,24 28,8 45,18" class="cat-ear kuro-ear" />
+              <polygon points="66,24 72,8 55,18" class="cat-ear kuro-ear" />
+              <!-- 顔パーツ（黄色い目） -->
+              <ellipse cx="44" cy="33" rx="3" ry="2.5" fill="#EEFF41" />
+              <circle cx="44" cy="33" r="1" fill="#000" />
+              <ellipse cx="56" cy="33" rx="3" ry="2.5" fill="#EEFF41" />
+              <circle cx="56" cy="33" r="1" fill="#000" />
+              <path d="M 48 39 Q 50 41 52 39" fill="none" stroke="#FF8A80" stroke-width="1" />
+              <path d="M 50 39 L 50 41 Q 50 43 48 44 M 50 41 Q 50 43 52 44" fill="none" stroke="#FF8A80"
+                stroke-width="1" />
+              <!-- ひげ (白いひげ) -->
+              <line x1="32" y1="36" x2="20" y2="35" stroke="#FFF" stroke-width="0.8" />
+              <line x1="32" y1="39" x2="18" y2="40" stroke="#FFF" stroke-width="0.8" />
+              <line x1="68" y1="36" x2="80" y2="35" stroke="#FFF" stroke-width="0.8" />
+              <line x1="68" y1="39" x2="82" y2="40" stroke="#FFF" stroke-width="0.8" />
+              <!-- しっぽ -->
+              <path d="M 66 75 Q 82 60 76 35" fill="none" stroke="#212121" stroke-width="5" stroke-linecap="round"
+                class="cat-tail" />
+            </svg>
+            <span class="cat-name">くろ</span>
+          </div>
+
+          <!-- おもちゃ・おやつ落下コンテナ -->
+          <div id="item-drop-zone"></div>
+        </div>
+      </section>
+
+      <!-- コントロールバー（おやつ、BGM、音量） -->
+      <section class="control-panel">
+        <div class="panel-group">
+          <button id="btn-feed" class="btn btn-primary">🐾 おやつをあげる</button>
+          <button id="btn-toy" class="btn btn-secondary">🌾 ねこじゃらしで遊ぶ</button>
+        </div>
+
+        <div class="panel-group">
+          <div class="control-item">
+            <label for="breed-select">メインの猫:</label>
+            <select id="breed-select" class="styled-select">
+              <option value="all">全員 (キー毎に変化)</option>
+              <option value="mike">みけ (標準)</option>
+              <option value="siam">しゃむ (高音ミャオ)</option>
+              <option value="scottish">すこ (甘えん坊)</option>
+              <option value="persia">ぺるしゃ (のんびり低音)</option>
+              <option value="kuro">くろ (やんちゃ)</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <button id="btn-bgm" class="btn btn-icon">🔊 カフェBGM: オフ</button>
+          </div>
+
+          <div class="control-item">
+            <label for="vol-control">鳴き声音量:</label>
+            <input type="range" id="vol-control" min="0" max="1" step="0.1" value="0.7">
+          </div>
+        </div>
+      </section>
+
+      <!-- 中部：和紙風のテキストエリア（メモ帳） -->
+      <section class="editor-section">
+        <div class="washi-paper">
+          <div class="paper-header">
+            <span class="paper-title">🐾 にゃんこ庵の連絡帳</span>
+            <div class="translate-toggle">
+              <label class="switch-label" for="translate-switch">
+                <span>猫語翻訳モード</span>
+                <input type="checkbox" id="translate-switch">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+          <!-- メモエリア -->
+          <textarea id="cat-textarea" placeholder="キーボードを叩いて文字を入力してにゃ。鳴き声が響くよ！" autofocus></textarea>
+          <div class="paper-footer">
+            <span id="char-counter">0 文字</span>
+            <button id="btn-save" class="btn btn-save">💾 メモを保存する</button>
+            <button id="btn-clear" class="btn btn-clear">🧹 クリア</button>
+          </div>
+        </div>
+
+        <!-- 保存履歴 -->
+        <div class="diary-section">
+          <h3>🐾 今日の思い出 (保存されたメモ)</h3>
+          <div class="diary-list" id="diaryList">
+            <p class="empty-message">まだ思い出がありません。メモを保存してにゃ。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 下部：仮想キーボード -->
+      <section class="keyboard-section">
+        <div class="wood-keyboard-frame">
+          <div class="keyboard-inner" id="keyboard">
+            <!-- JSで動的にキーを生成することもできるが、
+                 HTMLで構造化しておいた方がアクセシビリティやカスタマイズがしやすい。
+                 主要なQWERTYキーを配置。 -->
+            <!-- 行 1 -->
+            <div class="kbd-row">
+              <button class="key key-esc" data-key="escape">Esc</button>
+              <button class="key" data-key="1">1<span class="sub-key">ぬ</span></button>
+              <button class="key" data-key="2">2<span class="sub-key">ふ</span></button>
+              <button class="key" data-key="3">3<span class="sub-key">あ</span></button>
+              <button class="key" data-key="4">4<span class="sub-key">う</span></button>
+              <button class="key" data-key="5">5<span class="sub-key">え</span></button>
+              <button class="key" data-key="6">6<span class="sub-key">お</span></button>
+              <button class="key" data-key="7">7<span class="sub-key">や</span></button>
+              <button class="key" data-key="8">8<span class="sub-key">ゆ</span></button>
+              <button class="key" data-key="9">9<span class="sub-key">よ</span></button>
+              <button class="key" data-key="0">0<span class="sub-key">わ</span></button>
+              <button class="key" data-key="-">-<span class="sub-key">ほ</span></button>
+              <button class="key" data-key="=">=<span class="sub-key">へ</span></button>
+              <button class="key key-backspace" data-key="backspace">Backspace</button>
+            </div>
+            <!-- 行 2 -->
+            <div class="kbd-row">
+              <button class="key key-tab" data-key="tab">Tab</button>
+              <button class="key" data-key="q">Q<span class="sub-key">た</span></button>
+              <button class="key" data-key="w">W<span class="sub-key">て</span></button>
+              <button class="key" data-key="e">E<span class="sub-key">い</span></button>
+              <button class="key" data-key="r">R<span class="sub-key">す</span></button>
+              <button class="key" data-key="t">T<span class="sub-key">か</span></button>
+              <button class="key" data-key="y">Y<span class="sub-key">ん</span></button>
+              <button class="key" data-key="u">U<span class="sub-key">な</span></button>
+              <button class="key" data-key="i">I<span class="sub-key">に</span></button>
+              <button class="key" data-key="o">O<span class="sub-key">ら</span></button>
+              <button class="key" data-key="p">P<span class="sub-key">せ</span></button>
+              <button class="key" data-key="[">[<span class="sub-key">@</span></button>
+              <button class="key" data-key="]">]<span class="sub-key">む</span></button>
+              <button class="key key-enter-vertical" data-key="enter">Enter</button>
+            </div>
+            <!-- 行 3 -->
+            <div class="kbd-row">
+              <button class="key key-capslock" data-key="capslock">Caps</button>
+              <button class="key" data-key="a">A<span class="sub-key">ち</span></button>
+              <button class="key" data-key="s">S<span class="sub-key">と</span></button>
+              <button class="key" data-key="d">D<span class="sub-key">し</span></button>
+              <button class="key" data-key="f">F<span class="sub-key">は</span></button>
+              <button class="key" data-key="g">G<span class="sub-key">き</span></button>
+              <button class="key" data-key="h">H<span class="sub-key">く</span></button>
+              <button class="key" data-key="j">J<span class="sub-key">ま</span></button>
+              <button class="key" data-key="k">K<span class="sub-key">の</span></button>
+              <button class="key" data-key="l">L<span class="sub-key">り</span></button>
+              <button class="key" data-key=";">;<span class="sub-key">れ</span></button>
+              <button class="key" data-key="'">'<span class="sub-key">け</span></button>
+              <!-- Enterキーがここまで伸びるか、または別キー -->
+            </div>
+            <!-- 行 4 -->
+            <div class="kbd-row">
+              <button class="key key-shift-left" data-key="shift">Shift</button>
+              <button class="key" data-key="z">Z<span class="sub-key">つ</span></button>
+              <button class="key" data-key="x">X<span class="sub-key">さ</span></button>
+              <button class="key" data-key="c">C<span class="sub-key">そ</span></button>
+              <button class="key" data-key="v">V<span class="sub-key">ひ</span></button>
+              <button class="key" data-key="b">B<span class="sub-key">こ</span></button>
+              <button class="key" data-key="n">N<span class="sub-key">み</span></button>
+              <button class="key" data-key="m">M<span class="sub-key">も</span></button>
+              <button class="key" data-key=",">,<span class="sub-key">ね</span></button>
+              <button class="key" data-key=".">.<span class="sub-key">る</span></button>
+              <button class="key" data-key="/">/<span class="sub-key">め</span></button>
+              <button class="key key-shift-right" data-key="shift">Shift</button>
+            </div>
+            <!-- 行 5 -->
+            <div class="kbd-row">
+              <button class="key key-ctrl" data-key="control">Ctrl</button>
+              <button class="key key-opt" data-key="alt">Opt</button>
+              <button class="key key-cmd" data-key="meta">Cmd</button>
+              <button class="key key-space" data-key=" ">🐾 にゃんこのおなか（スペース）</button>
+              <button class="key key-cmd" data-key="meta">Cmd</button>
+              <button class="key key-opt" data-key="alt">Opt</button>
+              <button class="key-arrow-group">
+                <button class="key key-arrow" data-key="arrowup">▲</button>
+                <div style="display: flex;">
+                  <button class="key key-arrow" data-key="arrowleft">◀</button>
+                  <button class="key key-arrow" data-key="arrowdown">▼</button>
+                  <button class="key key-arrow" data-key="arrowright">▶</button>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="cafe-footer">
+      <p>&copy; yumis2003-ops. All Rights Reserved. 🐾</p>
+    </footer>
+  </div>
+
+  <!-- JavaScript の読み込み -->
+  <script src="app.js"></script>
+</body>
+
+</html>

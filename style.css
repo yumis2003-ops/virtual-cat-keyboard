@@ -1,0 +1,805 @@
+/* --- 全体のリセットと変数 --- */
+:root {
+  --color-bg: #FAF6F0;        /* 暖かみのある和紙・白 */
+  --color-wood-light: #E0D4C3;/* 明るい木目 */
+  --color-wood-dark: #8D6E63; /* 暗い木目 */
+  --color-wood-frame: #5D4037;/* 濃い茶色の木枠 */
+  --color-brown-text: #3E2723;/* ココアブラウンの文字 */
+  --color-pink: #FFAB91;      /* 肉球ピンク */
+  --color-pink-light: #FBE9E7;/* 薄いピンク */
+  --color-tatami: #E6EE9C;    /* 若草色の畳 */
+  --color-tatami-border: #4CAF50; /* 畳のヘリの緑 */
+  --font-family: 'Zen Maru Gothic', 'Kiwi Maru', sans-serif;
+  
+  --shadow-key: 0 4px 0 #8D6E63;
+  --shadow-wood: inset 0 2px 5px rgba(0,0,0,0.2), 0 4px 10px rgba(0,0,0,0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-brown-text);
+  font-family: var(--font-family);
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: radial-gradient(var(--color-pink-light) 1.5px, transparent 1.5px), radial-gradient(var(--color-pink-light) 1.5px, #FAF6F0 1.5px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+
+/* --- コンテナと全体レイアウト --- */
+.cafe-container {
+  width: 100%;
+  max-width: 1000px;
+  background: #FFFDFC;
+  border: 12px double var(--color-wood-frame);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(93, 64, 55, 0.15);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- ヘッダー（看板風） --- */
+.cafe-header {
+  background: var(--color-wood-light);
+  border-bottom: 6px solid var(--color-wood-frame);
+  padding: 20px;
+  text-align: center;
+  position: relative;
+}
+
+.signboard {
+  display: inline-block;
+  background: #FFF;
+  border: 4px solid var(--color-wood-frame);
+  padding: 10px 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.signboard-sub {
+  font-size: 0.9rem;
+  letter-spacing: 0.2rem;
+  color: var(--color-wood-frame);
+  font-weight: bold;
+}
+
+.signboard h1 {
+  font-family: 'Kiwi Maru', serif;
+  font-size: 2.2rem;
+  margin: 5px 0;
+  color: var(--color-brown-text);
+  text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+}
+
+.footprints {
+  font-size: 1.1rem;
+  color: var(--color-pink);
+}
+
+/* --- 猫部屋（アニメーションエリア） --- */
+.cat-room-section {
+  position: relative;
+  background: #FFF5E6;
+  border-bottom: 6px solid var(--color-wood-frame);
+  height: 280px;
+  overflow: hidden;
+}
+
+/* 障子風の背景 */
+.shoji-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 60px;
+  background: 
+    linear-gradient(90deg, transparent 49%, var(--color-wood-light) 49%, var(--color-wood-light) 51%, transparent 51%),
+    linear-gradient(0deg, transparent 49%, var(--color-wood-light) 49%, var(--color-wood-light) 51%, transparent 51%);
+  background-size: 60px 80px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* 畳の床 */
+.tatami-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60px;
+  background: var(--color-tatami);
+  border-top: 8px solid var(--color-tatami-border);
+  box-shadow: inset 0 8px 10px rgba(0,0,0,0.05);
+}
+
+/* 畳のへり (縞模様) */
+.tatami-floor::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #388E3C, #388E3C 10px, #2E7D32 10px, #2E7D32 20px);
+}
+
+/* キャットタワー */
+.cat-tower {
+  position: absolute;
+  left: 5%;
+  bottom: 50px;
+  width: 120px;
+  height: 200px;
+  pointer-events: none;
+}
+
+.tower-pillar {
+  position: absolute;
+  left: 45px;
+  bottom: 0;
+  width: 30px;
+  height: 170px;
+  background: linear-gradient(90deg, #A1887F, #8D6E63);
+  border-radius: 4px;
+}
+
+.tower-step {
+  position: absolute;
+  width: 80px;
+  height: 15px;
+  background: #D7CCC8;
+  border: 2px solid #8D6E63;
+  border-radius: 6px;
+  z-index: 2;
+}
+
+.step-1 {
+  left: 20px;
+  bottom: 70px;
+}
+
+.step-2 {
+  left: 10px;
+  bottom: 140px;
+}
+
+/* --- 猫のキャラクター --- */
+.cat-container {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+}
+
+.cat-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+.cat-name {
+  background: rgba(255, 253, 250, 0.9);
+  color: var(--color-brown-text);
+  font-size: 0.75rem;
+  padding: 1px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--color-wood-frame);
+  margin-top: -5px;
+  pointer-events: none;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 吹き出し */
+.cat-speech-bubble {
+  position: absolute;
+  top: -40px;
+  background: white;
+  border: 2px solid var(--color-wood-frame);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.15s ease-out;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.cat-speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 8px 8px 0;
+  border-style: solid;
+  border-color: white transparent;
+  display: block;
+  width: 0;
+}
+
+.cat-speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 10px 10px 0;
+  border-style: solid;
+  border-color: var(--color-wood-frame) transparent;
+  display: block;
+  width: 0;
+  z-index: -1;
+}
+
+/* 吹き出し表示時のクラス */
+.cat-speech-bubble.active {
+  opacity: 1;
+  transform: scale(1) translateY(-5px);
+}
+
+/* 猫のカラー（SVGのスタイリング） */
+.mike-body { fill: #FFF; }
+.mike-head { fill: #FFF; }
+.mike-ear { fill: #FFF; stroke: #D7CCC8; stroke-width: 2; }
+
+.siam-body { fill: #D7CCC8; }
+.siam-head { fill: #D7CCC8; }
+.siam-ear { fill: #4E342E; }
+
+.scot-body { fill: #FFE082; }
+.scot-head { fill: #FFE082; }
+.scot-ear { fill: #FFE082; stroke: #FFB74D; stroke-width: 2; }
+.scot-ear-fold { fill: #FFB74D; }
+
+.persia-body { fill: #ECEFF1; }
+.persia-head { fill: #ECEFF1; }
+.persia-ear { fill: #ECEFF1; stroke: #CFD8DC; stroke-width: 2; }
+
+.kuro-body { fill: #212121; }
+.kuro-head { fill: #212121; }
+.kuro-ear { fill: #212121; }
+
+/* 猫のゆらゆら揺れるしっぽアニメーション */
+.cat-tail {
+  transform-origin: bottom left;
+  animation: tail-wag 3s infinite ease-in-out alternate;
+}
+
+@keyframes tail-wag {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(15deg); }
+}
+
+/* キー入力時のジャンプアニメーション */
+.cat-jump {
+  animation: cat-bounce 0.35s ease-out;
+}
+
+@keyframes cat-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-30px) scaleY(1.1) scaleX(0.9); }
+  70% { transform: translateY(-5px) scaleY(0.95) scaleX(1.05); }
+}
+
+/* おやつに反応して歩くアニメーション */
+.cat-walk {
+  animation: cat-sway 0.5s infinite alternate ease-in-out;
+}
+
+@keyframes cat-sway {
+  0% { transform: rotate(-3deg); }
+  100% { transform: rotate(3deg); }
+}
+
+/* おやつのカリカリ */
+.food-particle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #A1887F;
+  border: 1px solid #5D4037;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* じゃらしのエフェクト */
+.toy-effect {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+  z-index: 12;
+  animation: toy-fade 0.5s forwards ease-out;
+}
+
+@keyframes toy-fade {
+  0% { transform: scale(0.3) rotate(0deg); opacity: 1; }
+  100% { transform: scale(1.2) rotate(45deg); opacity: 0; }
+}
+
+/* --- コントロールパネル --- */
+.control-panel {
+  background: var(--color-wood-light);
+  border-bottom: 6px solid var(--color-wood-frame);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.panel-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ボタンの共通スタイル */
+.btn {
+  font-family: var(--font-family);
+  font-weight: 700;
+  padding: 8px 16px;
+  border: 3px solid var(--color-wood-frame);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  outline: none;
+  font-size: 0.9rem;
+}
+
+.btn-primary {
+  background: var(--color-pink);
+  color: white;
+  box-shadow: 0 3px 0 var(--color-wood-frame);
+}
+
+.btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: #FFF;
+  color: var(--color-brown-text);
+  box-shadow: 0 3px 0 var(--color-wood-frame);
+}
+
+.btn-secondary:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.btn-icon {
+  background: #E8F5E9;
+  color: #2E7D32;
+  border-color: #2E7D32;
+  box-shadow: 0 3px 0 #2E7D32;
+}
+
+.btn-icon:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.btn-icon.active {
+  background: #2E7D32;
+  color: white;
+  box-shadow: none;
+  transform: translateY(3px);
+}
+
+.styled-select {
+  font-family: var(--font-family);
+  font-weight: bold;
+  padding: 6px 12px;
+  border: 2px solid var(--color-wood-frame);
+  border-radius: 8px;
+  background: #FFF;
+  color: var(--color-brown-text);
+  outline: none;
+  cursor: pointer;
+}
+
+.control-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.control-item input[type="range"] {
+  accent-color: var(--color-pink);
+  cursor: pointer;
+}
+
+/* --- エディタセクション（メモ帳） --- */
+.editor-section {
+  padding: 20px;
+  background: #FFFDFC;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.washi-paper {
+  background: #FAF6F0;
+  border: 2px solid #D7CCC8;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+  background-image: 
+    linear-gradient(#E0D4C3 1px, transparent 1px);
+  background-size: 100% 2.2rem;
+  line-height: 2.2rem;
+}
+
+.paper-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px dashed var(--color-wood-dark);
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.paper-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--color-wood-frame);
+}
+
+.translate-toggle {
+  display: flex;
+  align-items: center;
+}
+
+/* 猫語翻訳トグルスイッチ */
+.switch-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.switch-label input {
+  display: none;
+}
+
+.switch-slider {
+  position: relative;
+  width: 44px;
+  height: 22px;
+  background-color: #BDBDBD;
+  border-radius: 11px;
+  transition: background-color 0.2s;
+}
+
+.switch-slider::before {
+  content: "🐾";
+  position: absolute;
+  left: 2px;
+  bottom: 0px;
+  font-size: 14px;
+  transition: transform 0.2s;
+}
+
+.switch-label input:checked + .switch-slider {
+  background-color: var(--color-pink);
+}
+
+.switch-label input:checked + .switch-slider::before {
+  transform: translateX(20px);
+}
+
+/* テキストエリア */
+#cat-textarea {
+  width: 100%;
+  height: 120px;
+  background: transparent;
+  border: none;
+  resize: none;
+  outline: none;
+  font-family: var(--font-family);
+  font-size: 1.1rem;
+  line-height: 2.2rem;
+  color: var(--color-brown-text);
+  overflow-y: auto;
+}
+
+.paper-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed #D7CCC8;
+  padding-top: 10px;
+  margin-top: 10px;
+  line-height: 1.2;
+}
+
+#char-counter {
+  font-size: 0.85rem;
+  color: #795548;
+}
+
+.btn-save {
+  background: #FFF9C4;
+  color: #F57F17;
+  border-color: #F57F17;
+}
+
+.btn-save:active {
+  background: #F57F17;
+  color: #FFF;
+}
+
+.btn-clear {
+  background: #ECEFF1;
+  color: #455A64;
+  border-color: #455A64;
+}
+
+/* 日記・メモ一覧 */
+.diary-section {
+  background: #F5F2EB;
+  border: 1px solid #E0DBCF;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.diary-section h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  border-bottom: 2px solid var(--color-wood-light);
+  padding-bottom: 5px;
+}
+
+.diary-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.empty-message {
+  font-size: 0.85rem;
+  color: #8D6E63;
+  font-style: italic;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.diary-card {
+  background: #FFF;
+  border: 1px solid #E3DFD5;
+  border-radius: 6px;
+  padding: 10px;
+  position: relative;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.diary-content {
+  font-size: 0.9rem;
+  padding-right: 30px;
+  word-break: break-all;
+}
+
+.diary-time {
+  font-size: 0.75rem;
+  color: #9E9E9E;
+  margin-top: 4px;
+}
+
+.btn-delete-diary {
+  background: none;
+  border: none;
+  color: #D32F2F;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 5px;
+  line-height: 1;
+}
+
+.btn-delete-diary:hover {
+  transform: scale(1.1);
+}
+
+/* --- 仮想キーボード --- */
+.keyboard-section {
+  background: var(--color-wood-light);
+  padding: 20px;
+  border-top: 6px solid var(--color-wood-frame);
+}
+
+.wood-keyboard-frame {
+  background: var(--color-wood-frame);
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-wood);
+}
+
+.keyboard-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kbd-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  gap: 6px;
+}
+
+/* キー共通 */
+.key {
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-brown-text);
+  background: #FFF8F0;
+  border: 2px solid var(--color-wood-frame);
+  border-radius: 6px;
+  height: 48px;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  box-shadow: var(--shadow-key);
+  transition: transform 0.05s, box-shadow 0.05s, background-color 0.1s;
+  user-select: none;
+}
+
+.sub-key {
+  font-size: 0.65rem;
+  color: #795548;
+  margin-top: 2px;
+}
+
+/* 特殊キーサイズ調整 */
+.key-backspace { flex: 2.2; }
+.key-tab { flex: 1.5; }
+.key-enter-vertical {
+  flex: 2;
+  background: #FFF3E0;
+}
+.key-capslock { flex: 1.8; }
+.key-shift-left { flex: 2.2; }
+.key-shift-right { flex: 2.2; }
+.key-space {
+  flex: 8;
+  font-size: 0.9rem;
+  background: #FFF;
+}
+.key-ctrl, .key-opt, .key-cmd {
+  flex: 1.5;
+  font-size: 0.8rem;
+}
+
+/* 矢印キーグループ */
+.key-arrow-group {
+  display: flex;
+  flex-direction: column;
+  flex: 2;
+  gap: 2px;
+}
+
+.key-arrow {
+  height: 23px;
+  font-size: 0.7rem;
+  flex: 1;
+}
+
+/* キー押下時 (物理・クリック両方) */
+.key.active {
+  transform: translateY(4px);
+  box-shadow: none !important;
+  background-color: var(--color-pink) !important;
+  color: #FFF !important;
+  border-color: var(--color-wood-frame) !important;
+}
+
+.key.active .sub-key {
+  color: #FFF8F0;
+}
+
+/* キーホバー効果 */
+.key:hover:not(.active) {
+  background-color: var(--color-pink-light);
+}
+
+/* --- フッター --- */
+.cafe-footer {
+  background: var(--color-wood-frame);
+  color: #D7CCC8;
+  padding: 12px;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* --- メディアクエリ（レスポンシブ） --- */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+  
+  .cafe-container {
+    border-width: 6px;
+  }
+  
+  .signboard h1 {
+    font-size: 1.6rem;
+  }
+  
+  .cat-room-section {
+    height: 220px;
+  }
+  
+  .tatami-floor {
+    height: 45px;
+  }
+  
+  .cat-tower {
+    display: none; /* スマホではタワー非表示にして猫を見やすく */
+  }
+
+  .cat-container {
+    transform: scale(0.8);
+  }
+  
+  .key {
+    height: 38px;
+    font-size: 0.75rem;
+    box-shadow: 0 2px 0 #8D6E63;
+  }
+  
+  .key.active {
+    transform: translateY(2px);
+  }
+  
+  .sub-key {
+    display: none; /* スマホではかな表記を非表示 */
+  }
+  
+  .control-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .panel-group {
+    justify-content: center;
+  }
+}
